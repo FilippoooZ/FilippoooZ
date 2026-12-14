@@ -16,7 +16,8 @@ def repo(name, **changes):
 
 class ReadmeTests(unittest.TestCase):
     def setUp(self):
-        self.template = (generator.ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (generator.ROOT / "README.md").read_text(encoding="utf-8")
+        self.template = generator.replace_section(readme, "PUBLIC_ACTIVITY", [])
 
     def test_only_public_original_active_repositories(self):
         repositories = [
@@ -31,7 +32,7 @@ class ReadmeTests(unittest.TestCase):
         rendered = generator.render(self.template, [], [])
         self.assertEqual(generator.render(rendered, [], []), rendered)
         self.assertEqual(rendered, self.template)
-        self.assertNotIn("## Recent", rendered)
+        self.assertNotIn("### Recent", rendered)
 
     def test_visible_activity_is_plain_and_does_not_repeat(self):
         pulls = [{
@@ -39,13 +40,25 @@ class ReadmeTests(unittest.TestCase):
             "html_url": "https://github.com/Example/Repo/pull/42",
         }]
         rendered = generator.render(self.template, [repo("sample")], pulls)
-        self.assertIn("## Recent projects", rendered)
-        self.assertIn("## Recent pull requests", rendered)
+        self.assertIn("### Recent projects", rendered)
+        self.assertIn("### Recent pull requests", rendered)
         self.assertIn(r"[Fix \[parsing\]]", rendered)
         self.assertNotIn("🚀", rendered)
         self.assertNotIn("✅", rendered)
         self.assertEqual(generator.render(rendered, [repo("sample")], pulls), rendered)
         self.assertEqual(generator.render(rendered, [], []), self.template)
+
+    def test_stars_are_public_capped_and_without_descriptions(self):
+        stars = [
+            repo("private", private=True),
+            *(repo(f"star-{i}", description="Decorative text") for i in range(5)),
+        ]
+        rendered = generator.render(self.template, [], [], stars)
+        self.assertIn("### Recently starred", rendered)
+        self.assertIn("FilippoooZ/star-2", rendered)
+        self.assertNotIn("FilippoooZ/star-3", rendered)
+        self.assertNotIn("FilippoooZ/private", rendered)
+        self.assertNotIn("Decorative text", rendered)
 
     def test_missing_duplicate_and_reversed_markers_are_errors(self):
         start, end = "<!-- TEST_START -->", "<!-- TEST_END -->"
@@ -65,13 +78,13 @@ class ReadmeTests(unittest.TestCase):
 
     @patch.object(generator, "github")
     def test_success_updates_file_only_when_needed(self, github):
-        complete = [[repo("sample")], {"incomplete_results": False, "items": []}]
+        complete = [[repo("sample")], {"incomplete_results": False, "items": []}, []]
         github.side_effect = complete * 2
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "README.md"
             path.write_text(self.template, encoding="utf-8")
             generator.update(path, dry_run=False)
-            self.assertIn("## Recent projects", path.read_text(encoding="utf-8"))
+            self.assertIn("### Recent projects", path.read_text(encoding="utf-8"))
             before = path.stat().st_mtime_ns
             generator.update(path, dry_run=False)
             self.assertEqual(before, path.stat().st_mtime_ns)

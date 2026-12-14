@@ -71,14 +71,20 @@ def replace_section(content, name, lines):
     return "".join(existing[:first + 1] + [line + "\n" for line in lines] + existing[last:])
 
 
-def render(content, repos, pulls):
+def render(content, repos, pulls, stars=()):
     sections = []
     projects = project_lines(repos)
     changes = [bullet(pr["title"], pr["html_url"], "Pull request") for pr in pulls[:LIMIT]]
     if projects:
-        sections.extend(["", "## Recent projects", "", *projects])
+        sections.extend(["", "### Recent projects", "", *projects])
     if changes:
-        sections.extend(["", "## Recent pull requests", "", *changes])
+        sections.extend(["", "### Recent pull requests", "", *changes])
+    starred = [
+        bullet(repo["full_name"], repo["html_url"])
+        for repo in stars if not repo["private"]
+    ][:LIMIT]
+    if starred:
+        sections.extend(["", "### Recently starred", "", *starred])
     if sections:
         sections.append("")
     return replace_section(content, "PUBLIC_ACTIVITY", sections)
@@ -91,7 +97,8 @@ def update(path, dry_run):
                    sort="created", order="desc", per_page=LIMIT)
     if pulls["incomplete_results"]:
         raise ValueError("GitHub returned an incomplete pull request search")
-    updated = render(original, repos, pulls["items"])
+    stars = github(f"/users/{USERNAME}/starred", sort="created", direction="desc", per_page=LIMIT)
+    updated = render(original, repos, pulls["items"], stars)
     if dry_run:
         sys.stdout.write(updated)
     elif updated != original:
