@@ -18,38 +18,32 @@
 
 ---
 
-### 👷 Currently working on
+### 👷 Recent public projects
 
-<!-- WORKING_ON_START -->
-- [FilippoooZ](https://github.com/FilippoooZ/FilippoooZ)
-<!-- WORKING_ON_END -->
-
-### 🌱 Latest projects
-
-<!-- LATEST_PROJECTS_START -->
-- [FilippoooZ](https://github.com/FilippoooZ/FilippoooZ)
-<!-- LATEST_PROJECTS_END -->
+<!-- PUBLIC_PROJECTS_START -->
+_No public projects to show yet._
+<!-- PUBLIC_PROJECTS_END -->
 
 ### 🔨 Recent Pull Requests
 
 <!-- RECENT_PRS_START -->
-
+_No public pull requests to show yet._
 <!-- RECENT_PRS_END -->
 
 ### ⭐ Recent Stars
 
 <!-- RECENT_STARS_START -->
-- [AsmrProg-YT/100-days-of-javascript](https://github.com/AsmrProg-YT/100-days-of-javascript) - AsmrProg Youtube Channel 100 days of javascript codes collection
-- [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat) - A simple, lightweight PowerShell script that allows you to remove pre-installed apps, disable telemetry, as well as perform various other changes to declutter and customize your Windows experience. Win11Debloat works for both Windows 10 and Windows 11.
-- [TheBoredTeam/boring.notch](https://github.com/TheBoredTeam/boring.notch) - TheBoringNotch: Not so boring notch That Rocks 🎸🎶
-- [affaan-m/ECC](https://github.com/affaan-m/ECC) - The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.
-- [openclaw/openclaw](https://github.com/openclaw/openclaw) - Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞
+- [we-promise/sure](<https://github.com/we-promise/sure>) — The personal finance app for everyone (by everyone)
+- [openclaw/openclaw](<https://github.com/openclaw/openclaw>) — The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
+- [affaan-m/ECC](<https://github.com/affaan-m/ECC>) — The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.
+- [TheBoredTeam/boring.notch](<https://github.com/TheBoredTeam/boring.notch>) — TheBoringNotch: Not so boring notch That Rocks 🎸🎶
+- [Raphire/Win11Debloat](<https://github.com/Raphire/Win11Debloat>) — A simple, lightweight PowerShell script that allows you to remove pre-installed apps, disable telemetry, as well as perform various other changes to declutter and customize your Windows experience. Win11Debloat works for both Windows 10 and Windows 11.
 <!-- RECENT_STARS_END -->
 
 ### 📊 GitHub Stats
 
 <p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=FilippoooZ&show_icons=true&theme=dark&hide_border=true&count_private=true" alt="GitHub Stats" />
+  <img src="https://github-readme-stats.vercel.app/api?username=FilippoooZ&show_icons=true&theme=dark&hide_border=true" alt="GitHub Stats" />
 </p>
 
 ### 📝 Tech Stack
