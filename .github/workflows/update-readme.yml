@@ -33,6 +33,8 @@ jobs:
         run: python -m unittest -v
 
       - name: Update README
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python update_readme.py
 
       - name: Commit and push changes

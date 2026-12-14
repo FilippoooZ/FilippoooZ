@@ -4,6 +4,7 @@
 import argparse
 import html
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -18,11 +19,15 @@ LIMIT = 3
 
 
 def github(path, **params):
-    request = Request(f"{BASE}{path}?{urlencode(params)}", headers={
+    headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": f"{USERNAME}-profile-readme",
         "X-GitHub-Api-Version": "2022-11-28",
-    })
+    }
+    # The runner token avoids the low, shared anonymous quota; endpoints and filters stay public.
+    if token := os.getenv("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    request = Request(f"{BASE}{path}?{urlencode(params)}", headers=headers)
     with urlopen(request, timeout=20) as response:
         return json.load(response)
 

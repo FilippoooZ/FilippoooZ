@@ -1,3 +1,5 @@
+import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,6 +20,14 @@ class ReadmeTests(unittest.TestCase):
     def setUp(self):
         readme = (generator.ROOT / "README.md").read_text(encoding="utf-8")
         self.template = generator.replace_section(readme, "PUBLIC_ACTIVITY", [])
+
+    @patch.object(generator, "urlopen")
+    def test_runner_token_raises_request_quota(self, urlopen):
+        urlopen.return_value = io.BytesIO(b"[]")
+        with patch.dict(os.environ, {"GITHUB_TOKEN": "fixture-token"}):
+            self.assertEqual(generator.github("/users/example/starred"), [])
+        self.assertEqual(urlopen.call_args.args[0].get_header("Authorization"),
+                         "Bearer fixture-token")
 
     def test_only_public_original_active_repositories(self):
         repositories = [
